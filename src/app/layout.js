@@ -1,46 +1,37 @@
-import { Inter } from 'next/font/google'
-import './global2.css'
-import Navbar from '../components/Navbar'
-
-const inter = Inter({ 
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
+import './globals.css'
+import './scroll.css'
 export const metadata = {
-  title: 'Satvik Bhagat | Cyber Security Enthusiast',
-  description: 'Portfolio of Satvik Bhagat - Passionate student specializing in Cyber Security, Digital Forensics, and Computer Science fundamentals.',
-  keywords: ['Cyber Security', 'Digital Forensics', 'Portfolio', 'Satvik Bhagat', 'Security Researcher'],
+  title: 'Satvik Bhagat — AI & Machine Learning',
+  description:
+    'Satvik Bhagat, M.Tech in AI at IIT Kharagpur. Selected work in local language models, interpretable machine learning and cybersecurity.',
   authors: [{ name: 'Satvik Bhagat' }],
   openGraph: {
+    title: 'Satvik Bhagat — Selected work',
+    description: 'AI, machine learning and cybersecurity.',
     type: 'website',
-    locale: 'en_US',
-    title: 'Satvik Bhagat | Cyber Security Enthusiast',
-    description: 'Portfolio showcasing cybersecurity projects and expertise',
-    siteName: 'Satvik Bhagat Portfolio',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Satvik Bhagat | Cyber Security Enthusiast',
-    description: 'Portfolio showcasing cybersecurity projects and expertise',
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
 }
-
-export default function RootLayout({ children }) {
+export const viewport = { themeColor: '#0b0b0b' }
+export default function Layout({ children }) {
   return (
-    <html lang="en" className="dark" >
-      <body>
-        <Navbar />
-        <main className="min-h-screen">
-          {children}
-        </main>
-      </body>
+    <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/manrope.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/italic.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
+      <body>{children}</body>
     </html>
   )
 }
-

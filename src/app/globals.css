@@ -1,157 +1,245 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* ============================================
-   CSS VARIABLES — Dark / Light Theme
-   ThemeToggle adds/removes 'light' on <html>
-   ============================================ */
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument;
+  src: url('/fonts/italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url('/fonts/script.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
 :root {
-  --bg-primary:       #03030a;
-  --bg-card:          rgba(255, 255, 255, 0.03);
-  --bg-card-hover:    rgba(255, 255, 255, 0.06);
-  --text-primary:     #e2e8f0;
-  --text-secondary:   rgba(226, 232, 240, 0.5);
-  --text-muted:       rgba(226, 232, 240, 0.25);
-  --border-subtle:    rgba(0, 245, 255, 0.08);
-  --border-normal:    rgba(0, 245, 255, 0.18);
-  --cyan:             #00f5ff;
-  --purple:           #7b2fff;
-  --green:            #00ff9d;
-  --red:              #ff6b6b;
-  --section-bg:       #03030a;
+  --sans: Manrope, Arial, sans-serif;
+  --script: Caveat, cursive;
+  --serif: Instrument, Georgia, serif;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --ink: #0c0c0d;
+  --paper: #f4f2eb;
+  --accent: #ff6239;
+  --line: #ffffff24;
+  --muted: #b4b2af;
+  --left: max(128px, 11.8vw);
+  --right: 6vw;
+  color-scheme: dark;
 }
-
-html.light {
-  --bg-primary:       #f0f6ff;
-  --bg-card:          rgba(255, 255, 255, 0.8);
-  --bg-card-hover:    rgba(255, 255, 255, 0.95);
-  --text-primary:     #0f172a;
-  --text-secondary:   rgba(15, 23, 42, 0.6);
-  --text-muted:       rgba(15, 23, 42, 0.35);
-  --border-subtle:    rgba(0, 150, 200, 0.12);
-  --border-normal:    rgba(0, 150, 200, 0.28);
-  --cyan:             #0099bb;
-  --purple:           #6b21cc;
-  --green:            #059669;
-  --red:              #dc2626;
-  --section-bg:       #f0f6ff;
+* {
+  box-sizing: border-box;
 }
-
-/* ============================================
-   BODY & BASE
-   ============================================ */
 html {
   scroll-behavior: smooth;
+  background: var(--ink);
+  scrollbar-color: #797670 #171719;
 }
-
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  overflow-x: hidden;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  margin: 0;
+  color: var(--paper);
+  font: 500 16px/1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
-
-/* ============================================
-   SECTION BACKGROUNDS
-   ============================================ */
-section {
-  background-color: var(--section-bg);
-  transition: background-color 0.4s ease;
+::selection {
+  background: #ff744c;
+  color: black;
 }
-
-footer {
-  background-color: var(--section-bg);
-  transition: background-color 0.4s ease;
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
 }
-
-/* ============================================
-   SCROLLBAR
-   ============================================ */
-::-webkit-scrollbar {
-  width: 6px;
+button,
+a {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
-
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+a {
+  text-decoration: none;
+  color: inherit;
 }
-
-::-webkit-scrollbar-thumb {
-  background: var(--cyan);
-  border-radius: 4px;
-  opacity: 0.5;
+button {
+  padding: 0;
 }
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--purple);
+button:disabled {
+  cursor: wait;
 }
-
-/* ============================================
-   FOCUS
-   ============================================ */
-*:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 2px;
+img,
+svg,
+video {
+  display: block;
 }
-
-/* ============================================
-   UTILITY CLASSES  
-   ============================================ */
-@layer utilities {
-  .section-container {
-    @apply max-w-6xl mx-auto px-6 py-20 md:px-8;
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+.skip {
+  position: fixed;
+  z-index: 99;
+  top: 12px;
+  left: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 12px;
+  transform: translateY(-180%);
+}
+.skip:focus {
+  transform: none;
+}
+.wrap {
+  margin-left: var(--left);
+  margin-right: var(--right);
+}
+.section {
+  padding-block: clamp(84px, 9vw, 158px);
+}
+.section-label,
+.mono {
+  font: 500 11px/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: var(--muted);
+}
+.section-label:before {
+  content: '';
+  width: 21px;
+  height: 2px;
+  background: var(--accent);
+}
+h2 {
+  font-weight: 550;
+  letter-spacing: -0.072em;
+  line-height: 1.06;
+  font-size: clamp(52px, 6.6vw, 124px);
+}
+em {
+  font: italic 400 1.12em/0.86 var(--serif);
+  letter-spacing: -0.038em;
+}
+.end-dot {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.pill,
+.quiet,
+.circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  gap: 10px;
+}
+.pill,
+.circle {
+  border-radius: 99px;
+  transition:
+    background 0.22s,
+    color 0.22s,
+    transform 0.25s,
+    border-color 0.2s;
+}
+.pill {
+  background: var(--paper);
+  color: #111;
+  padding: 17px 24px;
+}
+.circle {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+}
+.pill:hover,
+.circle:hover {
+  background: var(--accent);
+  color: #090909;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+.quiet {
+  padding-block: 12px;
+  transition: color 0.2s;
+}
+.quiet:hover {
+  color: var(--accent);
+}
+@media (max-width: 960px) {
+  :root {
+    --left: 6vw;
+    --right: 6vw;
   }
-
-  .cyber-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 0.75rem;
-    transition: all 0.3s ease;
+}
+@media (max-width: 600px) {
+  h2 {
+    font-size: clamp(40px, 11.7vw, 66px);
   }
-
-  .cyber-card:hover {
-    background: var(--bg-card-hover);
-    border-color: var(--border-normal);
+  .section {
+    padding-block: 72px;
   }
-
-  .text-cyber-primary {
-    color: var(--text-primary);
+  .section-label,
+  .mono {
+    font-size: 10px;
   }
-
-  .text-cyber-secondary {
-    color: var(--text-secondary);
+  .section-label {
+    margin-bottom: 15px;
   }
-
-  .text-cyber-muted {
-    color: var(--text-muted);
+  .pill,
+  .quiet {
+    font-size: 13px;
   }
-
-  .text-gradient {
-    background: linear-gradient(to right, var(--cyan), var(--purple));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .pill {
+    padding: 15px 19px;
   }
 }
-
-/* ============================================
-   PLACEHOLDER STYLES (global, can't do inline)
-   ============================================ */
-input::placeholder,
-textarea::placeholder {
-  color: var(--text-muted);
-  font-family: monospace;
-}
-
-/* ============================================
-   LIGHT MODE — override hardcoded inline styles
-   on canvas / hero background
-   ============================================ */
-html.light canvas {
-  opacity: 0.25;
-}
-
-html.light #home {
-  background: linear-gradient(135deg, #e8f4ff 0%, #f0e8ff 100%);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

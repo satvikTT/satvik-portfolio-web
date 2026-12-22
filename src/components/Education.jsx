@@ -1,175 +1,265 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import Image from 'next/image'
+import { useEffect, useRef, useState } from 'react'
+import { Label } from './Parts'
+import { mountAtlas, makeSky, indiaScale, campusMarkers, campusLines } from './educationGlobe'
+import './education.css'
 
-const education = [
+const degrees = [
   {
-    id: 1,
-    tag: 'Current',
-    tagColor: '#00f5ff',
-    title: 'Integrated B.Tech – M.Tech (CSE)',
-    institution: 'National Forensic Sciences University, Delhi',
-    duration: '2022 – 2027',
-    period: '8th Semester',
-    logo: '/images/logo.png',
-    highlights: ['Cyber Security Specialization', 'Digital Forensics', 'Secure Systems Design', 'Research-Oriented Program'],
-    details: 'Five-year integrated program focused on core Computer Science, advanced Cyber Security, Digital Forensics, secure systems, and research aligned with national security and forensic applications.',
-    accentColor: '#00f5ff',
-    glowColor: 'rgba(0,245,255,0.06)',
+    place: 'Delhi',
+    campus: 'Delhi campus',
+    logo: 'nfsu',
+    name: 'National Forensic Sciences University',
+    type: 'B.Tech',
+    status: 'Completed',
+    course: 'Computer Science Engineering',
+    detail: 'Specialization in Cyber Security',
+    marks: [
+      ['SPI', '9.13'],
+      ['Percentage', '86.5%'],
+    ],
+    note: 'An Institute of National Importance under the Ministry of Home Affairs, Government of India.',
   },
   {
-    id: 2,
-    tag: 'Class XII',
-    tagColor: '#7b2fff',
-    title: 'Senior Secondary – Non-Medical (CS)',
-    institution: 'Kulachi Hansraj Model School, CBSE',
-    duration: '2021 – 2022',
-    period: 'CBSE Board',
-    logo: '/images/khms.png',
-    highlights: ['Physics & Chemistry', 'Mathematics', 'Computer Science', 'Analytical Thinking'],
-    details: 'Completed CBSE Class XII with Non-Medical stream, developing strong analytical thinking, problem-solving ability, and programming foundations through Computer Science.',
-    accentColor: '#7b2fff',
-    glowColor: 'rgba(123,47,255,0.06)',
-  },
-  {
-    id: 3,
-    tag: 'Class X',
-    tagColor: '#00ff9d',
-    title: 'Secondary Education',
-    institution: 'Kulachi Hansraj Model School, CBSE',
-    duration: '2019 – 2020',
-    period: 'CBSE Board',
-    logo: '/images/khms.png',
-    highlights: ['CBSE Curriculum', 'Logical Reasoning', 'Conceptual Clarity', 'Academic Discipline'],
-    details: 'Built strong academic discipline, logical reasoning, and conceptual clarity forming the foundation for higher technical and engineering education.',
-    accentColor: '#00ff9d',
-    glowColor: 'rgba(0,255,157,0.06)',
+    place: 'Kharagpur',
+    campus: 'Kharagpur, West Bengal',
+    logo: 'iit',
+    name: 'Indian Institute of Technology Kharagpur',
+    type: 'M.Tech',
+    status: 'Pursuing',
+    course: 'Artificial Intelligence',
+    detail: 'Admitted through GATE DA 2026',
+    marks: [
+      ['Current SGPA', '8.54'],
+      ['Semester', '02'],
+    ],
+    note: 'Founded in 1951, IIT Kharagpur is India’s first IIT and an Institute of National Importance.',
   },
 ]
-
-export default function Education() {
+const exams = [
+  ['CS', '2025', 'Computer Science and Information Technology'],
+  ['CS', '2026', 'Computer Science and Information Technology'],
+  ['DA', '2026', 'Data Science and Artificial Intelligence'],
+]
+function Icon({ kind, size = 17 }) {
+  const icons = {
+    focus: (
+      <>
+        <circle cx="12" cy="12" r="7.25" />
+        <circle cx="12" cy="12" r="2.2" />
+        <path d="M12 1v4M1 12h4m7 7v4m7-11h4" />
+      </>
+    ),
+    globe: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3 12h18" />
+      </>
+    ),
+    pin: (
+      <>
+        <path d="M19.5 10c0 5.3-7.5 12-7.5 12S4.5 15.3 4.5 10a7.5 7.5 0 1 1 15 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </>
+    ),
+    check: <path d="m4 12 5 5L20 6" />,
+  }
   return (
-    <section id="education" className="py-24 px-4" style={{ background: '#03030a' }}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {icons[kind]}
+    </svg>
+  )
+}
 
-      {/* Divider */}
-      <div className="max-w-5xl mx-auto mb-16">
-        <div className="h-px w-full"
-          style={{ background: 'linear-gradient(to right, transparent, rgba(123,47,255,0.3), rgba(0,245,255,0.3), transparent)' }}
-        />
+function University({ degree, focus, onSelect, show }) {
+  const { place, campus, type, status, course, detail, logo, name, marks, note } = degree
+  return (
+    <article
+      className={'study study-' + logo}
+      data-focus={focus}
+      data-visible={show}
+      aria-labelledby={'uni-' + logo}
+    >
+      <div className="study-bar">
+        <span>{type}</span>
+        <span>
+          <i />
+          {status}
+        </span>
       </div>
-
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-center mb-16"
-      >
-        <p className="text-xs font-mono tracking-widest uppercase mb-3"
-          style={{ color: 'rgba(0,245,255,0.5)' }}>
-          &gt;_ academic background
-        </p>
-        <h2 className="text-3xl md:text-5xl font-black font-mono"
-          style={{ color: '#e2e8f0', textShadow: '0 0 30px rgba(0,245,255,0.2)' }}>
-          Edu<span style={{ color: '#00f5ff' }}>cation</span>
-        </h2>
-        <div className="mt-4 mx-auto h-px w-24"
-          style={{ background: 'linear-gradient(to right, transparent, #00f5ff, transparent)' }}
-        />
-      </motion.div>
-
-      {/* Cards */}
-      <div className="max-w-5xl mx-auto flex flex-col gap-5">
-        {education.map((edu, index) => (
-          <motion.div
-            key={edu.id}
-            initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="relative rounded-xl overflow-hidden"
-            style={{
-              background: 'rgba(255,255,255,0.02)',
-              border: '1px solid rgba(0,245,255,0.08)',
-              transition: 'all 0.3s ease',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.borderColor = edu.accentColor + '33'
-              e.currentTarget.style.background = 'rgba(255,255,255,0.04)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.borderColor = 'rgba(0,245,255,0.08)'
-              e.currentTarget.style.background = 'rgba(255,255,255,0.02)'
-            }}
-          >
-            {/* Left accent bar */}
-            <div className="absolute left-0 top-0 bottom-0 w-0.5"
-              style={{ background: edu.accentColor, boxShadow: `0 0 8px ${edu.accentColor}` }}
-            />
-
-            <div className="p-6 md:p-8 pl-8 md:pl-10 flex flex-col md:flex-row gap-6 items-start md:items-center">
-
-              {/* Logo */}
-              <div className="flex-shrink-0 w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center"
-                style={{ background: edu.glowColor, border: `1px solid ${edu.accentColor}25` }}>
-                <div className="relative w-10 h-10">
-                  <Image src={edu.logo} alt={edu.institution} fill className="object-contain" />
-                </div>
-              </div>
-
-              {/* Main content */}
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold"
-                    style={{ background: edu.glowColor, border: `1px solid ${edu.accentColor}35`, color: edu.accentColor }}>
-                    {edu.tag}
-                  </span>
-                  <span className="text-xs font-mono" style={{ color: 'rgba(226,232,240,0.3)' }}>
-                    {edu.duration} · {edu.period}
-                  </span>
-                </div>
-
-                <h3 className="text-lg md:text-xl font-bold font-mono mb-1" style={{ color: '#e2e8f0' }}>
-                  {edu.title}
-                </h3>
-
-                <p className="text-sm font-mono mb-3" style={{ color: edu.accentColor, opacity: 0.8 }}>
-                  {edu.institution}
-                </p>
-
-                <p className="text-sm leading-relaxed mb-4 font-mono hidden md:block"
-                  style={{ color: 'rgba(226,232,240,0.45)', maxWidth: '60ch' }}>
-                  {edu.details}
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {edu.highlights.map(h => (
-                    <span key={h} className="px-2.5 py-1 rounded text-xs font-mono"
-                      style={{
-                        background: 'rgba(255,255,255,0.03)',
-                        border: '1px solid rgba(0,245,255,0.1)',
-                        color: 'rgba(226,232,240,0.4)',
-                      }}>
-                      {h}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Year block */}
-              <div className="flex-shrink-0 hidden md:flex flex-col items-center justify-center w-20 h-20 rounded-xl"
-                style={{ background: edu.glowColor, border: `1px solid ${edu.accentColor}18` }}>
-                <span className="text-2xl font-black font-mono" style={{ color: edu.accentColor }}>
-                  {edu.duration.split('–')[0].trim()}
-                </span>
-                <span className="text-xs font-mono" style={{ color: 'rgba(226,232,240,0.3)' }}>start</span>
-              </div>
-            </div>
-          </motion.div>
+      <div className="study-school">
+        <div className="study-seal">
+          <img loading="lazy" src={'/education/' + logo + '.png'} alt="" />
+        </div>
+        <div>
+          <h3 id={'uni-' + logo}>{name}</h3>
+          <p className="study-place">
+            <Icon kind="pin" size={14} />
+            {campus}
+          </p>
+        </div>
+      </div>
+      <div className="study-course">
+        <h4>{course}</h4>
+        <p>{detail}</p>
+      </div>
+      <dl className="study-scores">
+        {marks.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
+      <p className="study-note">{note}</p>
+      <button
+        type="button"
+        className="study-find"
+        onClick={onSelect}
+        aria-pressed={focus}
+        aria-label={focus ? 'Show both campuses' : 'Focus on ' + place + ' campus'}
+      >
+        <Icon kind={focus ? 'globe' : 'focus'} size={16} />
+        {focus ? 'Show both campuses' : 'Locate campus'}
+      </button>
+    </article>
+  )
+}
 
+function Globe({ campus, onSelect }) {
+  const frame = useRef(null)
+  useEffect(() => {
+    const atlas = mountAtlas(frame.current)
+    return () => atlas.dispose()
+  }, [])
+  return (
+    <div className="study-map" ref={frame} data-target={campus} style={{ '--india-scale': indiaScale }}>
+      <div className="study-earth" aria-hidden="true">
+        <div className="study-glow" />
+        <canvas className="study-planet" />
+      </div>
+      <svg className="study-lines" viewBox="0 0 600 600" aria-hidden="true">
+        {Object.entries(campusLines).map(([name, path]) => (
+          <path key={name} data-line={name} d={path} />
+        ))}
+      </svg>
+      {degrees.map(({ place, logo }, i) => (
+        <div className={'study-location mark-' + logo} key={logo} data-focus={i === campus}>
+          <span className="study-marker" style={campusMarkers[i]} aria-hidden="true" />
+          <button
+            type="button"
+            aria-label={
+              i === campus ? 'Clear ' + place + ' highlight' : 'Highlight ' + place + ' campus'
+            }
+            aria-pressed={i === campus}
+            onClick={() => onSelect(i)}
+          >
+            {place}
+          </button>
+        </div>
+      ))}
+    </div>
+  )
+}
+export default function Education() {
+  const [campus, setCampus] = useState(-1)
+  const [visible, showDegree] = useState(1)
+  const reset = () => setCampus(-1)
+  const focus = (i) => {
+    showDegree(i)
+    setCampus(i)
+  }
+  const choose = (i) => (campus === i ? reset() : focus(i))
+
+  // A phone can show the details with the map scrolled out of view.
+  const locate = (i) => {
+    choose(i)
+    const map = sky.current.parentElement.querySelector('.study-map')
+    if (map.getBoundingClientRect().top < 0) {
+      map.scrollIntoView({
+        block: 'center',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      })
+    }
+  }
+  const sky = useRef(null)
+  useEffect(() => {
+    const node = sky.current
+    const { dispose } = makeSky(node)
+    return dispose
+  }, [])
+  return (
+    <section id="education" aria-labelledby="education-title">
+      <canvas className="study-sky" ref={sky} aria-hidden="true" />
+      <div className="wrap studies">
+        <header className="study-header">
+          <div>
+            <Label>Academic path</Label>
+            <h2 id="education-title">
+              Education<span className="end-dot">.</span>
+            </h2>
+          </div>
+          <div className="study-actions">
+            <button
+              type="button"
+              className="study-reset"
+              onClick={reset}
+              aria-label="Show both campuses"
+              aria-pressed={campus === -1}
+              title="Show both campuses"
+            >
+              <Icon kind="globe" size={19} />
+              <span>Overview</span>
+            </button>
+          </div>
+        </header>
+        <div className="study-scene">
+          <Globe campus={campus} onSelect={choose} />
+          <div className="study-switch" role="group" aria-label="Select degree">
+            {degrees.map(({ type, logo }, i) => (
+              <button type="button" key={logo} aria-pressed={visible === i} onClick={() => focus(i)}>
+                {i === 0 ? 'NFSU' : 'IIT KGP'} <span>{type}</span>
+              </button>
+            ))}
+          </div>
+          {degrees.map((degree, i) => (
+            <University
+              key={degree.logo}
+              degree={degree}
+              focus={campus === i}
+              show={visible === i}
+              onSelect={() => locate(i)}
+            />
+          ))}
+        </div>
+        <div className="study-gate">
+          <h3>
+            GATE <span>qualifications</span>
+          </h3>
+          <ul>
+            {exams.map(([code, year, subject]) => (
+              <li key={code + year} title={subject} aria-label={subject + ' ' + year + ' qualified'}>
+                <span>
+                  <Icon kind="check" size={13} />
+                </span>
+                {code} {year}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   )
 }

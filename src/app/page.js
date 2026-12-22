@@ -1,29 +1,28 @@
-import Hero from '../components/Hero'
-import Projects from '../components/Projects'
+import GlassSidebar from '../components/GlassSidebar'
+import Intro from '../components/Intro'
+import Work from '../components/Work'
 import Skills from '../components/Skills'
-import Internships from '../components/Internships'
-import Certifications from '../components/Certifications'
-import Contact from '../components/Contact'
-import Footer from '../components/Footer'
-import Achievement from '../components/Achievement'
+import Experience from '../components/Experience'
 import Education from '../components/Education'
-import CustomCursor from '../components/CustomCursor'
-import Navbar from '../components/Navbar'
+import Credentials from '../components/Credentials'
+import Contact from '../components/Contact'
 
 export default function Home() {
   return (
     <>
-      {<Navbar />}
-      {<Hero />}
-      {<CustomCursor />}
-      {<Achievement />}
-      {<Education />}
-      {<Projects />}
-      {<Skills />}
-      {<Internships />}
-      {<Certifications />}
-      {<Contact />}
-      {<Footer />}
+      <a className="skip" href="#projects">
+        Skip introduction
+      </a>
+      <GlassSidebar />
+      <main>
+        <Intro />
+        <Work />
+        <Skills />
+        <Experience />
+        <Education />
+        <Credentials />
+        <Contact />
+      </main>
     </>
   )
 }
